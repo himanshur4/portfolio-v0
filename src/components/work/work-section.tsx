@@ -1,6 +1,7 @@
 import { featuredProjects, otherProjects } from "@/data/portfolio";
 import { availableHref } from "@/lib/content";
 
+import { ChevronDown } from "../icons";
 import { Section } from "../section";
 import { DotList, ExternalLink } from "../text";
 import { ProjectEntry } from "./project-entry";
@@ -26,6 +27,7 @@ export function WorkSection() {
           <summary className="btn btn-secondary w-fit cursor-pointer list-none [&::-webkit-details-marker]:hidden">
             <span className="group-open:hidden">Show more projects</span>
             <span className="hidden group-open:inline">Show less</span>
+            <ChevronDown className="text-muted transition-transform duration-700 group-open:rotate-180" />
           </summary>
 
           <div className="mt-8 grid gap-8">

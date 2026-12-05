@@ -33,7 +33,8 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="mt-4 grid gap-x-16 px-1 sm:mt-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
+      {/* Same side padding as the avatar row, so the name starts under the photo's left edge. */}
+      <div className="mt-4 grid gap-x-16 px-3 sm:mt-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="rise">
           <h1
             id="hero-name"
@@ -57,7 +58,7 @@ export function Hero() {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
             {profile.availability && (
               <p className="meta flex items-center gap-2.5 text-ink-2">
-                <span aria-hidden="true" className="size-1.5 rotate-45 bg-clay" />
+                <span aria-hidden="true" className="status-mark size-1.5 rotate-45 bg-clay" />
                 {profile.availability}
               </p>
             )}

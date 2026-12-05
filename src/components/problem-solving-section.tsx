@@ -17,11 +17,12 @@ export async function ProblemSolvingSection() {
         {profiles.map((profile, index) => (
           <div
             key={profile.platform}
-            className="reveal grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 border-b border-rule py-3.5 sm:grid-cols-[8rem_minmax(0,1fr)_auto]"
+            // The label column matches the Skills table above, so the two line up.
+            className="reveal grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 border-b border-rule py-3.5 sm:grid-cols-[11rem_minmax(0,1fr)_auto]"
           >
             <dt className="kicker">{profile.platform}</dt>
-            <dd className="text-sm/6 text-ink max-sm:col-span-2 max-sm:row-start-2">
-              Max rating {maxRatings[index]}
+            <dd className="text-sm/6 text-ink-2 max-sm:col-span-2 max-sm:row-start-2">
+              Max rating <span className="font-medium text-ink tabular-nums">{maxRatings[index]}</span>
             </dd>
             <dd className="text-[0.8125rem]">
               <ExternalLink href={profile.href} srContext={`on ${profile.platform}`}>

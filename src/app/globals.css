@@ -357,7 +357,7 @@
   /* Dash-marked list, used in Experience. */
   .bullets {
     display: grid;
-    gap: 0.3rem;
+    gap: 0.5rem;
   }
 
   .bullets > li {
@@ -376,43 +376,61 @@
   }
 
   /* ---------------------------------------------------------------------------
-     Motion: slow and soft, like mist settling. Everything here switches off when
-     the visitor asks for less motion, and nothing waits on it: links work and
-     text can be selected from the first frame.
+     Motion: simple, minimal and balanced. Everything here switches off when the
+     visitor asks for less motion, and nothing waits on it: links work and text
+     can be selected from the first frame.
      --------------------------------------------------------------------------- */
   @media (prefers-reduced-motion: no-preference) {
-    /* On load, the page settles in from the top down. */
+    /* On load, the page settles in cleanly. */
     header[data-site-header] {
-      animation: drift-down 1.4s var(--ease-calm) both;
+      animation: fade 0.5s ease-out both;
     }
 
     .avatar {
-      animation: avatar-in 1.6s var(--ease-calm) 0.25s both;
+      animation: rise 0.65s var(--ease-calm) 0.06s both;
     }
 
     .rise > *,
     .rise-item {
-      animation: rise 1.4s var(--ease-calm) 0.45s both;
+      animation: rise 0.65s var(--ease-calm) 0.1s both;
     }
 
     .rise > :nth-child(2) {
-      animation-delay: 0.6s;
+      animation-delay: 0.17s;
     }
 
     .rise > :nth-child(3) {
-      animation-delay: 0.75s;
+      animation-delay: 0.24s;
     }
 
     .rise > :nth-child(4) {
-      animation-delay: 0.9s;
+      animation-delay: 0.31s;
     }
 
     .rise > :nth-child(n + 5) {
-      animation-delay: 1.05s;
+      animation-delay: 0.38s;
     }
 
     .snow {
-      animation: fade 5s ease 1.5s both;
+      animation: fade 1.8s ease 0.35s both;
+    }
+
+    /* The mobile menu settles in each time it opens. */
+    .menu-panel {
+      animation: menu-in 0.35s var(--ease-calm);
+    }
+
+    /* A slow ripple from the "open to roles" mark. */
+    .status-mark {
+      position: relative;
+    }
+
+    .status-mark::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: inherit;
+      animation: ripple 3.6s cubic-bezier(0, 0, 0.2, 1) 1.2s infinite;
     }
 
     /* While scrolling, each block fades up once as it arrives and section lines draw
@@ -429,7 +447,7 @@
     /* Failsafe: if the script bundle never arrives, show everything anyway. */
     [data-motion="pending"] .reveal,
     [data-motion="pending"] .section::before {
-      animation: settle 1.2s ease 3s forwards;
+      animation: settle 0.5s ease 2s forwards;
     }
 
     /* Small, unhurried responses to the pointer. */
@@ -460,28 +478,33 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
-    filter: blur(6px);
-  }
-}
-
-@keyframes drift-down {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes avatar-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.96);
+    transform: translateY(10px);
   }
 }
 
 @keyframes fade {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ripple {
+  from {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  65%,
+  to {
+    opacity: 0;
+    transform: scale(3.2);
   }
 }
 

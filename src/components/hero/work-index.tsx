@@ -13,7 +13,7 @@ export function WorkIndex() {
   return (
     <nav aria-label="Projects" className="hidden self-end lg:block">
       <p className="kicker rise-item">Projects</p>
-      <ol className="rise rise-item mt-3 border-t border-rule">
+      <ol className="rise mt-3 border-t border-rule">
         {featuredProjects.slice(0, LISTED_PROJECTS).map((project, index) => (
           <li key={project.slug} className="border-b border-rule">
             <a

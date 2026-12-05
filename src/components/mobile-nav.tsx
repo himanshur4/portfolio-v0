@@ -76,7 +76,7 @@ export function MobileNav({ items, resume }: MobileNavProps) {
         ref={panelRef}
         id={panelId}
         hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-rule bg-paper shadow-[0_18px_30px_-24px_rgb(var(--shadow)/0.45)]"
+        className="menu-panel absolute inset-x-0 top-full border-b border-rule bg-paper shadow-[0_18px_30px_-24px_rgb(var(--shadow)/0.45)]"
       >
         <nav aria-label="Primary" className="page py-3">
           <ul>

@@ -1,7 +1,6 @@
 import { cacheLife } from "next/cache";
 
 import { profile } from "@/data/portfolio";
-import { getCover } from "@/lib/content";
 
 import { ArrowUp } from "./icons";
 
@@ -20,7 +19,6 @@ export function SiteFooter() {
           <p>
             © <CurrentYear /> {profile.name}
           </p>
-          
         </div>
         <a href="#top" className="meta link link-quiet inline-flex items-center gap-[0.35em] self-start">
           Back to top

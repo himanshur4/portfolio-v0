@@ -5,29 +5,33 @@ import { cn } from "@/lib/cn";
 import { ArrowUpRight } from "./icons";
 
 /**
- * A run of short items separated by middle dots. Lines wrap only between items,
- * and a separator stays with the item before it, so no line starts with a dot.
+ * A run of short items separated by middle dots. Lines wrap only between items.
+ * Each dot sits in the left padding of the item after it, and the whole run is
+ * pulled left by that padding and clipped. A dot that would start a line is cut
+ * off, so wrapped lines never begin or end with one.
  * Screen readers hear commas instead of "dot".
  */
 export function DotList({ items, className }: { items: readonly string[]; className?: string }) {
   return (
-    <p className={className}>
-      {items.map((item, i) => (
-        <Fragment key={item}>
-          <span className="whitespace-nowrap">
-            {item}
-            {i < items.length - 1 && (
-              <>
-                <span className="sr-only">,</span>
-                <span aria-hidden="true" className="pl-[0.55em] text-faint">
-                  ·
-                </span>
-              </>
-            )}
-          </span>
-          {i < items.length - 1 && " "}
-        </Fragment>
-      ))}
+    <p className={cn("overflow-hidden", className)}>
+      <span className="-ml-[1.15em] block">
+        {items.map((item, i) => (
+          <Fragment key={item}>
+            <span className="inline-block pl-[1.15em] whitespace-nowrap">
+              {/* Centred in the gap: the padding plus the space before this item. */}
+              <span
+                aria-hidden="true"
+                className="-ml-[1.75em] inline-block w-[1.75em] text-center text-faint select-none"
+              >
+                ·
+              </span>
+              {item}
+              {i < items.length - 1 && <span className="sr-only">,</span>}
+            </span>
+            {i < items.length - 1 && " "}
+          </Fragment>
+        ))}
+      </span>
     </p>
   );
 }

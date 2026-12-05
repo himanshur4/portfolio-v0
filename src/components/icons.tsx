@@ -52,6 +52,14 @@ export function ArrowUp({ className, ...props }: IconProps) {
   );
 }
 
+export function ChevronDown({ className, ...props }: IconProps) {
+  return (
+    <Icon className={cn("size-[0.9em]", className)} {...props}>
+      <path d="m4 6 4 4 4-4" />
+    </Icon>
+  );
+}
+
 export function CopyIcon({ className, ...props }: IconProps) {
   return (
     <Icon className={cn("size-[1em]", className)} {...props}>

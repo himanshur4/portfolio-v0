@@ -2,26 +2,26 @@
 
 import { useLayoutEffect } from "react";
 
-/** On page load, wait for the hero to settle before revealing anything else in view. */
-const FIRST_BATCH_DELAY_MS = 900;
-const STAGGER_MS = 90;
-const MAX_STAGGER_STEPS = 5;
+/** On page load, brief pause so the hero leads before revealing items already in view. */
+const FIRST_BATCH_DELAY_MS = 260;
+const STAGGER_MS = 65;
+const MAX_STAGGER_STEPS = 4;
 /** Matches the failsafe delay in globals.css: by then, content is already showing. */
-const LATE_START_MS = 3000;
-const EASE_CALM = "cubic-bezier(0.16, 1, 0.3, 1)";
+const LATE_START_MS = 2000;
+const EASE_CALM = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 function reveal(element: Element, delay: number) {
   if (element.matches(".section")) {
     element.animate(
       { transform: ["scaleX(0)", "none"] },
-      { duration: 2000, delay, easing: EASE_CALM, fill: "both", pseudoElement: "::before" },
+      { duration: 750, delay, easing: EASE_CALM, fill: "both", pseudoElement: "::before" },
     );
     return;
   }
-  element.animate({ opacity: [0, 1] }, { duration: 1200, delay, easing: "ease-out", fill: "both" });
+  element.animate({ opacity: [0, 1] }, { duration: 550, delay, easing: "ease-out", fill: "both" });
   element.animate(
-    { transform: ["translateY(18px)", "none"] },
-    { duration: 1400, delay, easing: EASE_CALM, fill: "backwards" },
+    { transform: ["translateY(12px)", "none"] },
+    { duration: 650, delay, easing: EASE_CALM, fill: "backwards" },
   );
 }
 
