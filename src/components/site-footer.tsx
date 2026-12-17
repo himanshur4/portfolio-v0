@@ -20,7 +20,10 @@ export function SiteFooter() {
             © <CurrentYear /> {profile.name}
           </p>
         </div>
-        <a href="#top" className="meta link link-quiet inline-flex items-center gap-[0.35em] self-start">
+        <a
+          href="#top"
+          className="meta link link-quiet inline-flex items-center gap-[0.35em] self-start"
+        >
           Back to top
           <ArrowUp />
         </a>

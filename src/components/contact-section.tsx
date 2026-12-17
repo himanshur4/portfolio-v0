@@ -14,15 +14,13 @@ export function ContactSection() {
 
   return (
     <Section id="contact" title="Contact">
-      <p className="reveal max-w-xl text-ink-2">
-        {profile.availability && `${profile.availability}. `}Email is the quickest way to reach me.
-      </p>
+      <p className="reveal max-w-xl text-ink-2">Best reached by email.</p>
 
       {email && (
-        <div className="reveal mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+        <div className="reveal mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
           <a
             href={`mailto:${email}`}
-            className="link text-[clamp(1.125rem,1.04rem+0.4vw,1.375rem)] leading-tight font-medium tracking-[-0.015em] wrap-anywhere"
+            className="link text-[clamp(1rem,0.94rem+0.32vw,1.25rem)] leading-tight font-medium tracking-[-0.015em] wrap-anywhere"
           >
             {email}
           </a>
@@ -60,7 +58,13 @@ export function ContactSection() {
   );
 }
 
-function ContactRow({ label, children }: { label: string; children: ReactNode }) {
+function ContactRow({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-rule py-3 text-[0.8125rem]">
       <dt className="kicker">{label}</dt>

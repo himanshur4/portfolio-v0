@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
 import { RevealObserver } from "@/components/reveal-observer";
 import { SiteFooter } from "@/components/site-footer";
@@ -11,9 +11,16 @@ import { THEME_INIT_SCRIPT } from "@/lib/theme";
 
 import "./globals.css";
 
-const sans = Schibsted_Grotesk({
+const sans = Inter({
   subsets: ["latin"],
-  variable: "--font-schibsted",
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const display = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-space",
   display: "swap",
 });
 
@@ -29,7 +36,14 @@ const description = site.description;
 const githubHandle = displayUrl(links.github).split("/").pop();
 // Social images need an absolute URL, so they're only advertised once the domain is known.
 const socialImages = siteUrl
-  ? [{ url: "/og.png", width: 1200, height: 630, alt: `${profile.name}, ${profile.role.toLowerCase()}` }]
+  ? [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: `${profile.name}, ${profile.role.toLowerCase()}`,
+      },
+    ]
   : undefined;
 
 export const metadata: Metadata = {
@@ -75,7 +89,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${sans.variable} ${mono.variable}`}
+      className={`${sans.variable} ${display.variable} ${mono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

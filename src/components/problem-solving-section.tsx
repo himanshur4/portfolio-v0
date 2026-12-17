@@ -6,8 +6,12 @@ import { Section } from "./section";
 import { ExternalLink } from "./text";
 
 export async function ProblemSolvingSection() {
-  const profiles = practice.profiles.filter((profile) => availableHref(profile.href));
-  const maxRatings = await Promise.all(profiles.map((profile) => getMaxRating(profile)));
+  const profiles = practice.profiles.filter((profile) =>
+    availableHref(profile.href),
+  );
+  const maxRatings = await Promise.all(
+    profiles.map((profile) => getMaxRating(profile)),
+  );
 
   return (
     <Section id="problem-solving" title="Problem solving">
@@ -22,10 +26,16 @@ export async function ProblemSolvingSection() {
           >
             <dt className="kicker">{profile.platform}</dt>
             <dd className="text-sm/6 text-ink-2 max-sm:col-span-2 max-sm:row-start-2">
-              Max rating <span className="font-medium text-ink tabular-nums">{maxRatings[index]}</span>
+              Max rating{" "}
+              <span className="font-medium text-ink tabular-nums">
+                {maxRatings[index]}
+              </span>
             </dd>
             <dd className="text-[0.8125rem]">
-              <ExternalLink href={profile.href} srContext={`on ${profile.platform}`}>
+              <ExternalLink
+                href={profile.href}
+                srContext={`on ${profile.platform}`}
+              >
                 {profile.handle}
               </ExternalLink>
             </dd>

@@ -2,26 +2,30 @@
 
 import { useLayoutEffect } from "react";
 
-/** On page load, brief pause so the hero leads before revealing items already in view. */
-const FIRST_BATCH_DELAY_MS = 260;
-const STAGGER_MS = 65;
-const MAX_STAGGER_STEPS = 4;
+/** On page load, brief offset so the hero leads before fading in items already in view. */
+const FIRST_BATCH_DELAY_MS = 120;
+const STAGGER_MS = 35;
+const MAX_STAGGER_STEPS = 3;
 /** Matches the failsafe delay in globals.css: by then, content is already showing. */
-const LATE_START_MS = 2000;
+const LATE_START_MS = 1200;
 const EASE_CALM = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 function reveal(element: Element, delay: number) {
   if (element.matches(".section")) {
     element.animate(
-      { transform: ["scaleX(0)", "none"] },
-      { duration: 750, delay, easing: EASE_CALM, fill: "both", pseudoElement: "::before" },
+      { opacity: [0, 1] },
+      { duration: 350, delay, easing: "ease-out", fill: "both", pseudoElement: "::before" },
     );
     return;
   }
-  element.animate({ opacity: [0, 1] }, { duration: 550, delay, easing: "ease-out", fill: "both" });
+  element.animate({ opacity: [0, 1] }, { duration: 380, delay, easing: "ease-out", fill: "both" });
   element.animate(
-    { transform: ["translateY(12px)", "none"] },
-    { duration: 650, delay, easing: EASE_CALM, fill: "backwards" },
+    { transform: ["translateY(-4px)", "none"] },
+    { duration: 380, delay, easing: EASE_CALM, fill: "backwards" },
+  );
+  element.animate(
+    { filter: ["blur(2px)", "none"] },
+    { duration: 320, delay, easing: "ease-out", fill: "backwards" },
   );
 }
 

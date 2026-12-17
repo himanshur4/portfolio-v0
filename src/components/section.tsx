@@ -20,11 +20,13 @@ export function Section({ id, title, intro, children }: SectionProps) {
         <header className="section-head reveal">
           <h2
             id={headingId}
-            className="text-[clamp(1.375rem,1.3rem+0.3vw,1.5rem)] leading-tight"
+            className="text-silver text-[clamp(1.2rem,1.12rem+0.3vw,1.375rem)] leading-tight"
           >
             {title}
           </h2>
-          {intro && <p className="mt-2 max-w-120 text-sm/6 text-muted">{intro}</p>}
+          {intro && (
+            <p className="mt-2 max-w-120 text-sm/6 text-muted">{intro}</p>
+          )}
         </header>
         <div className="min-w-0">{children}</div>
       </div>

@@ -28,7 +28,10 @@ export function MobileNav({ items, resume }: MobileNavProps) {
     };
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
-      if (!panelRef.current?.contains(target) && !buttonRef.current?.contains(target)) {
+      if (
+        !panelRef.current?.contains(target) &&
+        !buttonRef.current?.contains(target)
+      ) {
         setOpen(false);
       }
     };
@@ -81,7 +84,10 @@ export function MobileNav({ items, resume }: MobileNavProps) {
         <nav aria-label="Primary" className="page py-3">
           <ul>
             {items.map((item) => (
-              <li key={item.id} className="border-b border-rule last:border-b-0">
+              <li
+                key={item.id}
+                className="border-b border-rule last:border-b-0"
+              >
                 <Link
                   href={`/#${item.id}`}
                   onClick={() => setOpen(false)}

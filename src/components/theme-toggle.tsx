@@ -88,7 +88,7 @@ export function ThemeToggle() {
       title="Toggle dark theme"
       className="icon-btn"
     >
-      <ContrastIcon className="transition-transform duration-700 ease-out dark:rotate-180" />
+      <ContrastIcon className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] dark:rotate-180" />
     </button>
   );
 }

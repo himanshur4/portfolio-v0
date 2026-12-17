@@ -20,8 +20,14 @@
   --color-accent-soft: var(--accent-soft);
   --color-clay: var(--clay);
 
-  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-display:
+    var(--font-space), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, Consolas,
+    monospace;
 }
 
 /* ---------------------------------------------------------------------------
@@ -32,21 +38,22 @@
   --paper: #edf0f4;
   --raised: #f6f8fa;
   --sunk: #e2e6ec;
-  --ink: #161b22;
-  --ink-2: #343c47;
-  --muted: #56606d;
-  --faint: #8a94a1;
+  --ink: #1b2129;
+  --ink-2: #414b59;
+  --muted: #626e7e;
+  --faint: #8c96a4;
   --rule: #d6dbe3;
   --rule-strong: #bcc4cf;
-  --accent: #354151;
+  --accent: #3d4b5c;
   --accent-soft: #dde2e9;
-  --clay: #5a6272;
+  --clay: #647082;
+  --silver-gradient: linear-gradient(135deg, #161c24 0%, #3d4959 54%, #6a7788 100%);
   --contour: #b7c0cb;
   --contour-index: #97a1ae;
   --selection: #cdd5df;
   --shadow: 22 27 34;
-  --motion: 0.45s;
-  --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion: 0.3s;
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
 }
 
@@ -54,15 +61,16 @@
   --paper: #0e0f11;
   --raised: #17181b;
   --sunk: #090a0b;
-  --ink: #edeef0;
-  --ink-2: #c8cbd0;
-  --muted: #989ba2;
-  --faint: #62656b;
+  --ink: #d9dfe8;
+  --ink-2: #b4bcc8;
+  --muted: #848e9c;
+  --faint: #5e6672;
   --rule: #222327;
   --rule-strong: #36383d;
-  --accent: #cfd6e2;
+  --accent: #d4dce8;
   --accent-soft: #202125;
-  --clay: #b4bac6;
+  --clay: #aeb8c7;
+  --silver-gradient: linear-gradient(135deg, #f3f6fa 0%, #c6cfdc 52%, #8e99aa 100%);
   --contour: #232529;
   --contour-index: #37393f;
   --selection: #33353a;
@@ -76,15 +84,16 @@
     --paper: #0e0f11;
     --raised: #17181b;
     --sunk: #090a0b;
-    --ink: #edeef0;
-    --ink-2: #c8cbd0;
-    --muted: #989ba2;
-    --faint: #62656b;
+    --ink: #d9dfe8;
+    --ink-2: #b4bcc8;
+    --muted: #848e9c;
+    --faint: #5e6672;
     --rule: #222327;
     --rule-strong: #36383d;
-    --accent: #cfd6e2;
+    --accent: #d4dce8;
     --accent-soft: #202125;
-    --clay: #b4bac6;
+    --clay: #aeb8c7;
+    --silver-gradient: linear-gradient(135deg, #f3f6fa 0%, #c6cfdc 52%, #8e99aa 100%);
     --contour: #232529;
     --contour-index: #37393f;
     --selection: #33353a;
@@ -106,8 +115,8 @@
     background-color: var(--paper);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 0.9375rem;
-    line-height: 1.6;
+    font-size: clamp(0.875rem, 0.85rem + 0.14vw, 0.9375rem);
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -128,8 +137,9 @@
   h2,
   h3,
   h4 {
-    font-weight: 500;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
     color: var(--ink);
     text-wrap: balance;
   }
@@ -207,6 +217,18 @@
     color: var(--muted);
   }
 
+  .text-silver {
+    color: var(--ink);
+    background-image: var(--silver-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-silver::selection {
+    -webkit-text-fill-color: var(--ink);
+  }
+
   /* ---------------------------------------------------------------------------
      Links and buttons. Hover never relies on colour alone: underlines move and
      thicken, arrows shift.
@@ -275,8 +297,7 @@
     transition:
       background-color var(--motion) ease,
       border-color var(--motion) ease,
-      color var(--motion) ease,
-      translate var(--motion) ease;
+      color var(--motion) ease;
   }
 
   .btn-primary {
@@ -376,51 +397,57 @@
   }
 
   /* ---------------------------------------------------------------------------
-     Motion: simple, minimal and balanced. Everything here switches off when the
-     visitor asks for less motion, and nothing waits on it: links work and text
-     can be selected from the first frame.
+     Motion: slow top-to-bottom faded entrance into crisp text. Everything
+     switches off when the visitor asks for less motion, and nothing waits on it.
      --------------------------------------------------------------------------- */
   @media (prefers-reduced-motion: no-preference) {
-    /* On load, the page settles in cleanly. */
     header[data-site-header] {
-      animation: fade 0.5s ease-out both;
+      animation: drift-down 0.35s var(--ease-calm) both;
+    }
+
+    .cover {
+      animation: fade 0.35s ease-out both;
     }
 
     .avatar {
-      animation: rise 0.65s var(--ease-calm) 0.06s both;
+      animation: drift-down 0.4s var(--ease-calm) 0.04s both;
     }
 
     .rise > *,
     .rise-item {
-      animation: rise 0.65s var(--ease-calm) 0.1s both;
+      animation: fade-down 0.4s var(--ease-calm) 0.05s both;
     }
 
     .rise > :nth-child(2) {
-      animation-delay: 0.17s;
+      animation-delay: 0.08s;
     }
 
     .rise > :nth-child(3) {
-      animation-delay: 0.24s;
+      animation-delay: 0.11s;
     }
 
     .rise > :nth-child(4) {
-      animation-delay: 0.31s;
+      animation-delay: 0.14s;
     }
 
     .rise > :nth-child(n + 5) {
-      animation-delay: 0.38s;
+      animation-delay: 0.17s;
     }
 
     .snow {
-      animation: fade 1.8s ease 0.35s both;
+      animation: fade 0.8s ease 0.15s both;
     }
 
-    /* The mobile menu settles in each time it opens. */
+    .projects-disclosure[open] > div {
+      animation: fade-down 0.28s var(--ease-calm);
+    }
+
+    /* The mobile menu fades in each time it opens. */
     .menu-panel {
-      animation: menu-in 0.35s var(--ease-calm);
+      animation: drift-down 0.18s var(--ease-calm);
     }
 
-    /* A slow ripple from the "open to roles" mark. */
+    /* Subtle pulse on the availability mark. */
     .status-mark {
       position: relative;
     }
@@ -430,68 +457,42 @@
       position: absolute;
       inset: 0;
       background-color: inherit;
-      animation: ripple 3.6s cubic-bezier(0, 0, 0.2, 1) 1.2s infinite;
+      animation: ripple 3.2s cubic-bezier(0, 0, 0.2, 1) 1.4s infinite;
     }
 
-    /* While scrolling, each block fades up once as it arrives and section lines draw
-       themselves from the left (RevealObserver runs those). This only hides anything
-       after the inline script confirms JavaScript is running. */
-    [data-motion] .reveal {
-      opacity: 0;
-    }
-
+    /* While scrolling, blocks fade gently from top to bottom once as they enter
+       view. This only hides content after JS confirms it is running. */
+    [data-motion] .reveal,
     [data-motion] .section::before {
-      transform: scaleX(0);
+      opacity: 0;
     }
 
     /* Failsafe: if the script bundle never arrives, show everything anyway. */
     [data-motion="pending"] .reveal,
     [data-motion="pending"] .section::before {
-      animation: settle 0.5s ease 2s forwards;
-    }
-
-    /* Small, unhurried responses to the pointer. */
-    @media (hover: hover) {
-      .btn:hover {
-        translate: 0 -1px;
-      }
-
-      .avatar img {
-        transition: scale 1.4s var(--ease-calm);
-      }
-
-      .avatar:hover img {
-        scale: 1.04;
-      }
-
-      article h3 {
-        transition: translate 0.9s var(--ease-calm);
-      }
-
-      article:hover h3 {
-        translate: 3px 0;
-      }
+      animation: settle 0.35s ease 1.2s forwards;
     }
   }
 }
 
-@keyframes rise {
+@keyframes fade-down {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(-4px);
+    filter: blur(2px);
+  }
+}
+
+@keyframes drift-down {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
   }
 }
 
 @keyframes fade {
   from {
     opacity: 0;
-  }
-}
-
-@keyframes menu-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
   }
 }
 
@@ -504,7 +505,7 @@
   65%,
   to {
     opacity: 0;
-    transform: scale(3.2);
+    transform: scale(3);
   }
 }
 
@@ -512,13 +513,15 @@
   to {
     opacity: 1;
     transform: none;
+    filter: none;
   }
 }
 
 /* Theme switch cross-fade (only runs where View Transitions exist). */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.7s;
+  animation-duration: 0.4s;
+  animation-timing-function: ease-out;
 }
 
 @media print {
@@ -529,10 +532,18 @@
   [data-motion] .reveal {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
   }
 
   [data-motion] .section::before {
+    opacity: 1 !important;
     transform: none !important;
+  }
+
+  .text-silver {
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: var(--ink) !important;
   }
 
   header[data-site-header] {

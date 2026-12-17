@@ -24,7 +24,10 @@ export function SiteHeader() {
           <ul className="flex items-center gap-6 text-[0.8125rem]">
             {sections.map((section) => (
               <li key={section.id}>
-                <Link href={`/#${section.id}`} className="link link-quiet text-ink-2 hover:text-ink">
+                <Link
+                  href={`/#${section.id}`}
+                  className="link link-quiet text-ink-2 hover:text-ink"
+                >
                   {section.label}
                 </Link>
               </li>

@@ -18,7 +18,7 @@ export function ExperienceSection() {
               >
                 <p className="meta pt-0.5">{item.period}</p>
                 <div>
-                  <h4 className="text-[1.0625rem] leading-snug">
+                  <h4 className="text-[0.9375rem] leading-snug sm:text-base">
                     {item.role}
                     <span className="text-muted"> · </span>
                     {item.org}
@@ -47,8 +47,12 @@ export function ExperienceSection() {
               >
                 <p className="meta pt-0.5">{item.period}</p>
                 <div>
-                  <h4 className="text-[1.0625rem] leading-snug">{item.degree}</h4>
-                  <p className="mt-0.5 text-sm/6 text-ink-2">{item.institution}</p>
+                  <h4 className="text-[0.9375rem] leading-snug sm:text-base">
+                    {item.degree}
+                  </h4>
+                  <p className="mt-0.5 text-sm/6 text-ink-2">
+                    {item.institution}
+                  </p>
                   {item.detail && <p className="meta mt-1">{item.detail}</p>}
                 </div>
               </li>
